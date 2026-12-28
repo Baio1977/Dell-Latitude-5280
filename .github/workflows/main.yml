@@ -1,0 +1,106 @@
+name: Update Artifacts and Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - 'docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ARTIFACT_NAME: Dell-5280-EFI
+  KEEP_DRIVERS: "AudioDxe.efi HfsPlus.efi OpenCanopy.efi OpenRuntime.efi ToggleSipEntry.efi ResetNvramEntry.efi"
+
+jobs:
+  build_efi:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7.0.1
+      with:
+        fetch-depth: 0
+
+    - name: Set up environment
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y unzip zip
+
+    - name: Fetch latest OpenCore release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        OC_VERSION=$(gh release view --repo acidanthera/OpenCorePkg --json tagName -q '.tagName')
+        DOWNLOAD_URL=$(gh release view --repo acidanthera/OpenCorePkg --json assets -q '.assets[] | select(.name | test("RELEASE.*\\.zip$")) | .url')
+        echo "DOWNLOAD_URL=$DOWNLOAD_URL" >> $GITHUB_ENV
+        echo "OC_VERSION=$OC_VERSION" >> $GITHUB_ENV
+
+    - name: Download and extract OpenCore
+      run: |
+        curl -L -o "OpenCore-Release.zip" "$DOWNLOAD_URL"
+        unzip -q "OpenCore-Release.zip"
+        mv ./X64/EFI .
+
+    - name: Copy custom OC files
+      run: |
+        mkdir -p ./EFI/OC/Kexts ./EFI/OC/ACPI
+        cp -R ./OC/Kexts/* ./EFI/OC/Kexts/
+        cp -r ./OC/Resources ./EFI/OC/
+        cp ./OC/Config.plist ./EFI/OC/
+        cp ./OC/Drivers/HfsPlus.efi ./EFI/OC/Drivers/
+        cp ./OC/ACPI/*.aml ./EFI/OC/ACPI/
+
+    - name: Clean up Tools and unwanted Drivers
+      run: |
+        rm -rf ./EFI/OC/Tools/*
+        cd ./EFI/OC/Drivers
+        for file in *; do
+          if [[ ! " $KEEP_DRIVERS " =~ " $file " ]]; then
+            rm -f "$file"
+          fi
+        done
+        cd -
+
+    - name: Zip the EFI directory
+      run: |
+        zip -r EFI.zip EFI
+
+    - name: Upload EFI artifact
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: ${{ env.ARTIFACT_NAME }}
+        path: EFI.zip
+
+    - name: Generate changelog from previous release
+      run: |
+        PREV_TAG=$(git tag --sort=-creatordate | grep -v "^${OC_VERSION}$" | head -n 1)
+        if [ -n "$PREV_TAG" ]; then
+          CHANGELOG=$(git log "${PREV_TAG}..HEAD" --pretty=format:"- %s (%h)" --no-merges)
+        else
+          CHANGELOG=$(git log -n 10 --pretty=format:"- %s (%h)" --no-merges)
+        fi
+        {
+          echo "CHANGELOG<<EOF"
+          echo "### Changes since ${PREV_TAG:-initial commit}"
+          echo "$CHANGELOG"
+          echo "EOF"
+        } >> $GITHUB_ENV
+
+    - name: Upload build
+      uses: svenstaro/upload-release-action@2.11.5
+      if: github.event_name != 'pull_request'
+      with:
+         repo_token: ${{ secrets.GITHUB_TOKEN }}
+         file: ./EFI.zip
+         tag: ${{ env.OC_VERSION }}
+         make_latest: true
+         release_name: ${{ env.OC_VERSION }}
+         body: ${{ env.CHANGELOG }}
+         file_glob: true
+         overwrite: true

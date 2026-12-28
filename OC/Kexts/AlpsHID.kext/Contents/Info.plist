@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BuildMachineOSBuild</key>
+	<string>25G450</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>AlpsHID</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.blankmac.AlpsHID</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>AlpsHID</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.4</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>MacOSX</string>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1.4</string>
+	<key>DTCompiler</key>
+	<string>com.apple.compilers.llvm.clang.1_0</string>
+	<key>DTPlatformBuild</key>
+	<string>25F70</string>
+	<key>DTPlatformName</key>
+	<string>macosx</string>
+	<key>DTPlatformVersion</key>
+	<string>26.5</string>
+	<key>DTSDKBuild</key>
+	<string>25F70</string>
+	<key>DTSDKName</key>
+	<string>macosx26.5</string>
+	<key>DTXcode</key>
+	<string>2650</string>
+	<key>DTXcodeBuild</key>
+	<string>17F42</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>AlpsHIDEventDriver</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.blankmac.AlpsHID</string>
+			<key>DeviceUsagePairs</key>
+			<array>
+				<dict>
+					<key>DeviceUsage</key>
+					<integer>2</integer>
+					<key>DeviceUsagePage</key>
+					<integer>65281</integer>
+				</dict>
+				<dict>
+					<key>DeviceUsage</key>
+					<integer>1</integer>
+					<key>DeviceUsagePage</key>
+					<integer>65281</integer>
+				</dict>
+			</array>
+			<key>IOClass</key>
+			<string>AlpsHIDEventDriver</string>
+			<key>IOProbeScore</key>
+			<integer>400</integer>
+			<key>IOProviderClass</key>
+			<string>IOHIDInterface</string>
+			<key>PhysicalScale</key>
+			<integer>250</integer>
+			<key>QuietTimeAfterTyping</key>
+			<integer>500</integer>
+			<key>RM,deliverNotifications</key>
+			<true/>
+			<key>VendorID</key>
+			<integer>1102</integer>
+			<key>VoodooInput Trackpoint</key>
+			<dict>
+				<key>Button Count</key>
+				<integer>3</integer>
+				<key>Deadzone</key>
+				<integer>1</integer>
+				<key>Mouse Divisor X</key>
+				<integer>4</integer>
+				<key>Mouse Divisor Y</key>
+				<integer>4</integer>
+				<key>Mouse Multiplier X</key>
+				<integer>1</integer>
+				<key>Mouse Multiplier Y</key>
+				<integer>1</integer>
+				<key>Scroll Divisor X</key>
+				<integer>4</integer>
+				<key>Scroll Divisor Y</key>
+				<integer>4</integer>
+				<key>Scroll Multiplier X</key>
+				<integer>1</integer>
+				<key>Scroll Multiplier Y</key>
+				<integer>1</integer>
+			</dict>
+		</dict>
+		<key>CirqueAlpsHIDEventDriver</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.blankmac.AlpsHID</string>
+			<key>DeviceUsagePairs</key>
+			<array>
+				<dict>
+					<key>DeviceUsage</key>
+					<integer>2</integer>
+					<key>DeviceUsagePage</key>
+					<integer>65281</integer>
+				</dict>
+				<dict>
+					<key>DeviceUsage</key>
+					<integer>1</integer>
+					<key>DeviceUsagePage</key>
+					<integer>65281</integer>
+				</dict>
+			</array>
+			<key>IOClass</key>
+			<string>AlpsHIDEventDriver</string>
+			<key>IOProbeScore</key>
+			<integer>400</integer>
+			<key>IOProviderClass</key>
+			<string>IOHIDInterface</string>
+			<key>PhysicalScale</key>
+			<integer>250</integer>
+			<key>QuietTimeAfterTyping</key>
+			<integer>500</integer>
+			<key>RM,deliverNotifications</key>
+			<true/>
+			<key>VendorID</key>
+			<integer>1160</integer>
+			<key>VoodooInput Trackpoint</key>
+			<dict>
+				<key>Button Count</key>
+				<integer>3</integer>
+				<key>Deadzone</key>
+				<integer>1</integer>
+				<key>Mouse Divisor X</key>
+				<integer>4</integer>
+				<key>Mouse Divisor Y</key>
+				<integer>4</integer>
+				<key>Mouse Multiplier X</key>
+				<integer>1</integer>
+				<key>Mouse Multiplier Y</key>
+				<integer>1</integer>
+				<key>Scroll Divisor X</key>
+				<integer>4</integer>
+				<key>Scroll Divisor Y</key>
+				<integer>4</integer>
+				<key>Scroll Multiplier X</key>
+				<integer>1</integer>
+				<key>Scroll Multiplier Y</key>
+				<integer>1</integer>
+			</dict>
+		</dict>
+	</dict>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.13</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2019 blankmac. All rights reserved.</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.iokit.IOHIDFamily</key>
+		<string>2.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>14</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>14</string>
+		<key>com.apple.kpi.mach</key>
+		<string>13.0</string>
+	</dict>
+	<key>OSBundleRequired</key>
+	<string>Safe Boot</string>
+</dict>
+</plist>
