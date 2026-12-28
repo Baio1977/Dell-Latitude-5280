@@ -8,7 +8,7 @@
 
 ## Specification:
 
-- CPU: Intel® Core™ i5-7300U (Kaby Lake-r)
+- CPU: Intel® Core™ i5-7300U (Kaby Lake)
 - Memory: 16GB DDR4-2600
 - Harddrive: 500GB PCIe-NVMe M.2 SSD
 - GPU: Intel HD 630
