@@ -52,7 +52,7 @@ jobs:
         mkdir -p ./EFI/OC/Kexts ./EFI/OC/ACPI
         cp -R ./OC/Kexts/* ./EFI/OC/Kexts/
         cp -r ./OC/Resources ./EFI/OC/
-        cp ./OC/Config.plist ./EFI/OC/
+        cp ./OC/config.plist ./EFI/OC/
         cp ./OC/Drivers/HfsPlus.efi ./EFI/OC/Drivers/
         cp ./OC/ACPI/*.aml ./EFI/OC/ACPI/
 
